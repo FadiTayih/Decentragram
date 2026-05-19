@@ -1,37 +1,59 @@
-import React, { Component } from 'react';
-import Identicon from 'identicon.js';
-import photo from '../photo.png'
+import React, { Component } from "react";
+import Identicon from "identicon.js";
+import logo from "../photo.png";
 
 class Navbar extends Component {
-
   render() {
+    const { account } = this.props;
     return (
-      <nav className="navbar navbar-dark fixed-top bg-dark flex-md-nowrap p-0 shadow">
-        <a
-          className="navbar-brand col-sm-3 col-md-2 mr-0"
-          href="http://www.dappuniversity.com/bootcamp"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src={photo} width="30" height="30" className="d-inline-block align-top" alt="" />
-          Decentragram
-        </a>
-        <ul className="navbar-nav px-3">
-          <li className="nav-item text-nowrap d-none d-sm-none d-sm-block">
-            <small className="text-secondary">
-              <small id="account">{'0x0'}</small>
-            </small>
-            { this.props.account
-              ? <img
-                className='ml-2'
-                width='30'
-                height='30'
-                src={`data:image/png;base64,${new Identicon(this.props.account, 30).toString()}`}
-              />
-              : <span></span>
-            }
-          </li>
-        </ul>
+      <nav className="navbar navbar-dark fixed-top shadow-sm">
+        <div className="container">
+          <a
+            className="navbar-brand d-flex align-items-center"
+            href="http://www.dappuniversity.com/bootcamp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src={logo}
+              width="34"
+              height="34"
+              className="d-inline-block align-top mr-2"
+              alt=""
+            />
+            Decentragram
+          </a>
+          <ul className="navbar-nav ml-auto">
+            <li className="nav-item d-flex align-items-center">
+              {account ? (
+                <>
+                  <span
+                    className="text-light mr-2 d-none d-sm-block"
+                    style={{ fontSize: "0.9rem" }}
+                  >
+                    {account.substring(0, 6)}...{account.substring(38)}
+                  </span>
+                  <img
+                    className="avatar-nav"
+                    src={`data:image/png;base64,${new Identicon(
+                      account,
+                      200,
+                    ).toString()}`}
+                    alt="identicon"
+                    style={{
+                      width: "28px",
+                      height: "28px",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                    }}
+                  />
+                </>
+              ) : (
+                <span className="text-secondary">Not connected</span>
+              )}
+            </li>
+          </ul>
+        </div>
       </nav>
     );
   }

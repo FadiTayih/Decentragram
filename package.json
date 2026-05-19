@@ -43,5 +43,8 @@
   ],
   "devDependencies": {
     "gh-pages": "^2.2.0"
+  },
+  "overrides": {
+    "concat-stream": "^2.0.0"
   }
 }
